@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+    <body style= "background-color: rgb(244, 202, 209);"></body>
+    <div style="text-align: center; margin-top: 50px;">
+    <h1>Formulario de Registro 📋</h1>
+    <h2>Andrea (●'◡'●)</h2>
+    
+    
+    <form id="miforms" onsubmit="return validar()">
+    <br><label>Nombre</label>
+    <input style="background-color:#E6CEE9 ;" type="text" id="nombre"><br>
+
+    <br><label>Correo</label>
+    <input style="background-color: #E6CEE9;" type="email" id="correo"><br>
+
+    <br><label>Contraseña</label>
+    <input style="background-color: #E6CEE9;" type="text" id="contraseña"><br>
+
+    <br><label>Pais</label>
+    <input style="background-color: #E6CEE9;" type="text" id="pais"><br>
+
+    <br><button style="background-color: #A550AF;" type="submit">Enviar</button>
+    <button style="background-color: #A550AF;" type="reset">Limpiar</button>
+    </form>
+    </div> 
+
+    <script>
+        function validar(){
+            const correo = document.getElementById("correo").value
+            const contraseña = document.getElementById("contraseña").value
+            const nombre = document.getElementById("nombre").value
+            const pais = document.getElementById("pais").value
+
+            if (!correo.includes("@")){
+                alert("Ingresa un correo valido");
+                return false; 
+            }
+            if (!correo.includes(".com") && !correo.includes(".mx")){
+                alert("Ingresa un correo valido");
+                return false;
+            }
+            if (contraseña.length < 8){
+                alert("La contraseña debe tener al menos 8 caracteres");
+                return false;
+            }
+            alert("Datos enviados ✅");
+
+        }
+    </script>
+</body>
+</html>
